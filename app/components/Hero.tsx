@@ -30,7 +30,7 @@ export default function Hero() {
           <p className="text-xs uppercase tracking-[0.25em] font-semibold mb-6 flex items-center gap-3"
             style={{ color: "#2de8b0" }}>
             <span className="w-8 h-px inline-block" style={{ background: "#2de8b0" }} />
-            Customer Care &amp; AI Research
+            Pon Datalab — Customer Care &amp; AI
           </p>
           <h1 className="text-6xl lg:text-7xl font-bold leading-[1.05] mb-6" style={{ fontFamily: "Georgia, serif" }}>
             <span style={{ color: "#e8f0fe" }}>The future of</span>
