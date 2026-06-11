@@ -1,49 +1,74 @@
-const reports = [
+import type { ContentItem } from "@/app/lib/types";
+
+const staticReports = [
   {
     tag: "Gartner",
-    year: "2024",
-    title: "Predicts 2024: AI Reshapes Customer Service",
-    summary: "By 2027, chatbots will become the primary customer service channel for roughly a quarter of organizations.",
-    link: "https://www.gartner.com",
+    year: "Feb 2026",
+    title: "91% of Customer Service Leaders Under Pressure to Implement AI",
+    summary: "Survey of 321 CS leaders: 91% face executive pressure to implement AI in 2026. Only 20% report actual headcount reduction — 55% handle higher volumes with the same staff.",
+    link: "https://www.gartner.com/en/newsroom/press-releases/2026-02-18-gartner-survey-finds-ninety-one-percent-of-customer-service-leaders-under-pressure-to-implement-ai-in-2026",
   },
   {
-    tag: "McKinsey",
-    year: "2023",
-    title: "The State of AI in Customer Operations",
-    summary: "AI-powered customer service tools can reduce issue resolution time by up to 40% while improving CSAT scores.",
-    link: "https://www.mckinsey.com",
-  },
-  {
-    tag: "Forrester",
-    year: "2024",
-    title: "The AI-Augmented Agent of the Future",
-    summary: "Agents using AI assistance handle 14% more conversations per hour and show 25% higher job satisfaction.",
-    link: "https://www.forrester.com",
+    tag: "Gartner",
+    year: "Mar 2025",
+    title: "Agentic AI Will Autonomously Resolve 80% of Common Service Issues by 2029",
+    summary: "Agentic AI will handle 80% of routine issues without human intervention by 2029, reducing operational costs by 30%. But 40% of agentic AI projects will be cancelled by 2027 due to unclear business value.",
+    link: "https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290",
   },
   {
     tag: "Zendesk",
-    year: "2024",
-    title: "CX Trends 2024: Intelligent CX",
-    summary: "70% of CX leaders plan to integrate generative AI into customer touchpoints within the next two years.",
-    link: "https://www.zendesk.com",
-  },
-  {
-    tag: "IBM",
-    year: "2023",
-    title: "The Value of AI-Powered Customer Service",
-    summary: "Companies using AI in customer care see a 3.5× return on investment within the first 18 months of deployment.",
-    link: "https://www.ibm.com",
+    year: "2025",
+    title: "CX Trends 2025: Human-Centric AI Drives Loyalty",
+    summary: "90% of AI-forward CX teams report positive ROI. Companies prioritising AI personalisation are 128% more likely to report high ROI. Shadow AI usage jumped 250% year-on-year.",
+    link: "https://www.zendesk.com/newsroom/articles/2025-cx-trends-report/",
   },
   {
     tag: "Salesforce",
-    year: "2024",
-    title: "State of Service, 6th Edition",
-    summary: "83% of service decision-makers say AI helps them serve customers faster; 79% say it reduces operational costs.",
-    link: "https://www.salesforce.com",
+    year: "2025",
+    title: "State of Service Report, 7th Edition",
+    summary: "AI jumped from #10 to #2 on service leaders' priority lists in a single year. 30% of service cases now resolved by AI — expected to reach 50% by 2027.",
+    link: "https://www.salesforce.com/news/stories/state-of-service-report-announcement-2025/",
+  },
+  {
+    tag: "McKinsey",
+    year: "Nov 2025",
+    title: "The State of AI in 2025: Agents, Innovation, and Transformation",
+    summary: "88% of companies use AI in at least one function. For 500-agent contact centres, McKinsey estimates $2.3M in average annual savings from AI for after-call work alone.",
+    link: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+  },
+  {
+    tag: "Forrester",
+    year: "2026",
+    title: "Predictions 2026: AI Gets Real for Customer Service",
+    summary: "1 in 4 brands will see 10% gains in self-service success. But 3 in 10 will damage their CX through poorly implemented AI. 49% of CS jobs forecast to disappear by 2030.",
+    link: "https://www.forrester.com/blogs/2026-the-year-ai-gets-real-for-customer-service-but-its-not-glamorous-work/",
+  },
+  {
+    tag: "Deloitte",
+    year: "2025",
+    title: "Customer Service Excellence 2025",
+    summary: "AI adoption in contact centres increased 15% from 2023–2025. Yet average CX scores dropped 0.5 points — adding AI without integration does not automatically improve experience.",
+    link: "https://www.deloittedigital.com/be/en/insights/perspective/customer-service-excellence-2025.html",
+  },
+  {
+    tag: "Zendesk",
+    year: "Late 2025",
+    title: "CX Trends 2026: The Era of Contextual Intelligence",
+    summary: "AI now understands full relationship history, sentiment and intent in real time — shifting service from reactive to proactive, anticipating problems before customers raise them.",
+    link: "https://www.zendesk.com/newsroom/articles/ai-ushers-in-era-of-contextual-intelligence-redefining-customer-experience-in-2026/",
   },
 ];
 
-export default function Research() {
+export default function Research({ dynamicItems = [] }: { dynamicItems?: ContentItem[] }) {
+  const dynamic = dynamicItems.filter((i) => i.type === "research");
+  const allReports = [...staticReports, ...dynamic.map((d) => ({
+    tag: d.tag,
+    year: d.date,
+    title: d.title,
+    summary: d.summary,
+    link: d.link ?? d.pdfUrl ?? "#",
+  }))];
+
   return (
     <section id="research" className="py-28 px-8">
       <div className="max-w-7xl mx-auto">
@@ -59,7 +84,7 @@ export default function Research() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {reports.map((r, i) => (
+          {allReports.map((r, i) => (
             <a
               key={i}
               href={r.link}
@@ -73,10 +98,8 @@ export default function Research() {
               }}
             >
               <div className="flex items-center justify-between">
-                <span
-                  className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full"
-                  style={{ background: "rgba(45,232,176,0.1)", color: "#2de8b0" }}
-                >
+                <span className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded"
+                  style={{ background: "rgba(45,232,176,0.1)", color: "#2de8b0" }}>
                   {r.tag}
                 </span>
                 <span className="text-xs" style={{ color: "#7a90b0" }}>{r.year}</span>
@@ -88,9 +111,7 @@ export default function Research() {
               <p className="text-sm leading-relaxed flex-1" style={{ color: "#7a90b0" }}>
                 {r.summary}
               </p>
-              <span className="text-xs font-medium" style={{ color: "#2de8b0" }}>
-                Read more →
-              </span>
+              <span className="text-xs font-medium" style={{ color: "#2de8b0" }}>Read more →</span>
             </a>
           ))}
         </div>

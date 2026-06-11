@@ -1,17 +1,17 @@
 const bigStats = [
-  { value: "73%", label: "of customers say they prefer AI-assisted support for simple questions", source: "Zendesk 2024" },
-  { value: "40%", label: "average reduction in average handle time with AI agent assist", source: "McKinsey 2023" },
-  { value: "3.5×", label: "ROI for companies deploying AI in customer service within 18 months", source: "IBM 2023" },
-  { value: "80B", prefix: "$", label: "projected global market for AI in customer service by 2030", source: "Grand View Research" },
+  { value: "91%", label: "of CS leaders face executive pressure to implement AI in 2026", source: "Gartner, Feb 2026" },
+  { value: "80%", label: "of common service issues will be resolved by agentic AI autonomously by 2029", source: "Gartner, Mar 2025" },
+  { value: "$2.3M", label: "average annual savings for a 500-agent contact centre using AI for after-call work", source: "McKinsey, 2025" },
+  { value: "128%", label: "more likely to report high ROI for companies prioritising AI personalisation", source: "Zendesk, 2025" },
 ];
 
 const smallStats = [
-  { value: "83%", label: "of service pros say AI helps serve customers faster" },
-  { value: "25%", label: "higher agent job satisfaction with AI assistance" },
-  { value: "70%", label: "of CX leaders plan to integrate GenAI within 2 years" },
-  { value: "14%", label: "more conversations per hour handled by AI-augmented agents" },
-  { value: "~25%", label: "of organizations will use chatbots as primary channel by 2027" },
-  { value: "79%", label: "say AI in service reduces operational costs" },
+  { value: "50%", label: "of service cases expected to be resolved by AI by 2027 (up from 30% in 2025)" },
+  { value: "49%", label: "of customer service jobs forecast to disappear by 2030" },
+  { value: "90%", label: "of AI-forward CX teams report positive ROI from AI tools" },
+  { value: "88%", label: "of companies now use AI in at least one business function" },
+  { value: "250%", label: "jump in 'shadow AI' usage by agents using unapproved tools YoY" },
+  { value: "30%", label: "reduction in operational costs expected from agentic AI by 2029" },
 ];
 
 export default function Stats() {
@@ -29,38 +29,28 @@ export default function Stats() {
           </h2>
         </div>
 
-        {/* Big stat cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           {bigStats.map((s, i) => (
-            <div
-              key={i}
-              className="rounded-2xl p-7 flex flex-col gap-3"
+            <div key={i} className="rounded-2xl p-7 flex flex-col gap-3"
               style={{
                 background: "rgba(13,27,46,0.9)",
                 border: "1px solid rgba(45,232,176,0.12)",
                 boxShadow: "0 4px 32px rgba(0,0,0,0.3)",
-              }}
-            >
-              <p className="text-5xl font-bold" style={{ color: "#2de8b0" }}>
-                {s.prefix}{s.value}
-              </p>
+              }}>
+              <p className="text-5xl font-bold" style={{ color: "#2de8b0" }}>{s.value}</p>
               <p className="text-sm leading-snug" style={{ color: "#7a90b0" }}>{s.label}</p>
               <p className="text-xs mt-auto" style={{ color: "rgba(122,144,176,0.6)" }}>{s.source}</p>
             </div>
           ))}
         </div>
 
-        {/* Small stats grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {smallStats.map((s, i) => (
-            <div
-              key={i}
-              className="rounded-xl px-6 py-5 flex items-center gap-5"
+            <div key={i} className="rounded-xl px-6 py-5 flex items-center gap-5"
               style={{
                 background: "rgba(13,27,46,0.6)",
                 border: "1px solid rgba(45,232,176,0.08)",
-              }}
-            >
+              }}>
               <span className="text-2xl font-bold shrink-0 w-16" style={{ color: "#e8f0fe" }}>{s.value}</span>
               <span className="text-sm" style={{ color: "#7a90b0" }}>{s.label}</span>
             </div>
